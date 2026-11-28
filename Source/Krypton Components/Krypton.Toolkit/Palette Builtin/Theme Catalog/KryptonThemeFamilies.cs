@@ -1,4 +1,4 @@
-#region BSD License
+﻿#region BSD License
 /*
  *
  *  New BSD 3-Clause License (https://github.com/Krypton-Suite/Standard-Toolkit/blob/LICENSE)
@@ -46,6 +46,9 @@ public static class KryptonThemeFamilies
 
     /// <summary>macOS and Mac OS X Aqua palettes.</summary>
     public const string MacOS = @"MacOS";
+
+    /// <summary>Windows 11 Mica and Acrylic palettes.</summary>
+    public const string Windows11 = @"Windows11";
 
     /// <summary>Office 2024 Fluent ribbon (White, Light Gray, Dark Gray, Black).</summary>
     public const string Office2024 = @"Office2024";

@@ -1,4 +1,4 @@
-#region BSD License
+﻿#region BSD License
 /*
  *
  *  New BSD 3-Clause License (https://github.com/Krypton-Suite/Standard-Toolkit/blob/master/LICENSE)
@@ -169,7 +169,11 @@ public sealed class KryptonExtendedThemeProvider : IKryptonThemeProvider
             Extra(PaletteMode.Office2024SilverDarkMode, KryptonThemeFamilies.Office2024, KryptonThemeChromeKind.Microsoft365, typeof(PaletteOffice2024SilverDarkMode), () => new PaletteOffice2024SilverDarkMode()),
             Extra(PaletteMode.Office2024SilverLightMode, KryptonThemeFamilies.Office2024, KryptonThemeChromeKind.Microsoft365, typeof(PaletteOffice2024SilverLightMode), () => new PaletteOffice2024SilverLightMode()),
             Extra(PaletteMode.Office2024BlackDarkMode, KryptonThemeFamilies.Office2024, KryptonThemeChromeKind.Microsoft365, typeof(PaletteOffice2024BlackDarkMode), () => new PaletteOffice2024BlackDarkMode()),
-            Extra(PaletteMode.Office2024BlackDarkModeAlternate, KryptonThemeFamilies.Office2024, KryptonThemeChromeKind.Microsoft365, typeof(PaletteOffice2024BlackDarkModeAlternate), () => new PaletteOffice2024BlackDarkModeAlternate())
+            Extra(PaletteMode.Office2024BlackDarkModeAlternate, KryptonThemeFamilies.Office2024, KryptonThemeChromeKind.Microsoft365, typeof(PaletteOffice2024BlackDarkModeAlternate), () => new PaletteOffice2024BlackDarkModeAlternate()),
+            Extra(PaletteMode.MicaLight, KryptonThemeFamilies.Windows11, KryptonThemeChromeKind.Microsoft365, typeof(PaletteMicaLight), () => new PaletteMicaLight()),
+            Extra(PaletteMode.MicaDark, KryptonThemeFamilies.Windows11, KryptonThemeChromeKind.Microsoft365, typeof(PaletteMicaDark), () => new PaletteMicaDark()),
+            Extra(PaletteMode.AcrylicLight, KryptonThemeFamilies.Windows11, KryptonThemeChromeKind.Microsoft365, typeof(PaletteAcrylicLight), () => new PaletteAcrylicLight()),
+            Extra(PaletteMode.AcrylicDark, KryptonThemeFamilies.Windows11, KryptonThemeChromeKind.Microsoft365, typeof(PaletteAcrylicDark), () => new PaletteAcrylicDark())
         };
     }
 

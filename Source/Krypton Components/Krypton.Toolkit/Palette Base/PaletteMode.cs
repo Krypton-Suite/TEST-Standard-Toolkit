@@ -1,4 +1,4 @@
-#region BSD License
+﻿#region BSD License
 /*
  *
  * Original BSD 3-Clause License (https://github.com/ComponentFactory/Krypton/blob/master/LICENSE)
@@ -818,6 +818,27 @@ public enum PaletteMode
     /// Windows XP Embedded palette.
     /// </summary>
     WindowsXPEmbedded,
+
+    /// <summary>
+    /// Windows 11 Mica on the shared light surfaces.
+    /// Appended before <see cref="Custom"/> so existing <see cref="PaletteMode"/> integer values stay stable.
+    /// </summary>
+    MicaLight,
+
+    /// <summary>
+    /// Windows 11 Mica on the shared dark surfaces.
+    /// </summary>
+    MicaDark,
+
+    /// <summary>
+    /// Windows 11 Acrylic on the shared light surfaces.
+    /// </summary>
+    AcrylicLight,
+
+    /// <summary>
+    /// Windows 11 Acrylic on the shared dark surfaces.
+    /// </summary>
+    AcrylicDark,
 
     /// <summary>
     /// Specifies a custom palette be used.

@@ -261,6 +261,7 @@ public class KryptonForm : VisualForm,
 	private Timer? _clickTimer;
 	// Issue #2922: Workaround for borderless form briefly showing system title bar on startup
 	private bool _borderlessFormFirstShowPending;
+	private bool _windows11BackdropApplied;
 	private double _borderlessTargetOpacity = 1.0;
 	private int _mdiClientRedrawSuspendCount;
 	private MdiClient? _hookedMdiClient;
@@ -2369,11 +2370,18 @@ public class KryptonForm : VisualForm,
 
 		if (GetResolvedPalette() is PaletteMacOSBase macPalette)
 		{
+			ClearWindows11FormBackdrop();
 			ApplyMacWindowEffects(macPalette);
 		}
 		else if (Renderer is RenderMacOS)
 		{
+			ClearWindows11FormBackdrop();
 			ApplyMacWindowEffects(null);
+		}
+		else
+		{
+			ClearMacWindowEffects();
+			ApplyWindows11FormBackdropIfNeeded();
 		}
 
 		// Differ on MdiContainer first
@@ -3775,6 +3783,7 @@ public class KryptonForm : VisualForm,
 		if (palette is PaletteMacOSBase macPalette)
 		{
 			// MacOS renderer defaults to center aligned title and no icon, so if we are switching to a MacOS palette then apply those defaults.
+			ClearWindows11FormBackdrop();
 			if (FormTitleAlign is PaletteRelativeAlign.Near or PaletteRelativeAlign.Far)
 			{
 				FormTitleAlign = PaletteRelativeAlign.Center;
@@ -3790,6 +3799,7 @@ public class KryptonForm : VisualForm,
 		if (Renderer is RenderMacOS)
 		{
 			// If switching from a MacOS palette to a non-MacOS palette but still have the MacOS renderer active, then apply the MacOS defaults to prevent ending up with a misaligned title and visible icon.
+			ClearWindows11FormBackdrop();
 			if (FormTitleAlign is PaletteRelativeAlign.Near or PaletteRelativeAlign.Far)
 			{
 				FormTitleAlign = PaletteRelativeAlign.Center;
@@ -3803,6 +3813,7 @@ public class KryptonForm : VisualForm,
 		}
 
 		ClearMacWindowEffects();
+		ApplyWindows11FormBackdropIfNeeded();
 
 		if (Renderer is RenderMaterial and not RenderMacOS)
 		{
@@ -3931,7 +3942,14 @@ public class KryptonForm : VisualForm,
 	{
 		if (GetResolvedPalette() is PaletteMacOSBase macPalette)
 		{
+			ClearWindows11FormBackdrop();
 			MacOSFormChromeHelper.ApplyWindowEffects(this, macPalette);
+			return;
+		}
+
+		// A Windows 11 backdrop already cleared macOS blur, then extended the frame. Clearing macOS again would collapse that sheet of glass.
+		if (Windows11BackdropApplied)
+		{
 			return;
 		}
 
@@ -3940,6 +3958,36 @@ public class KryptonForm : VisualForm,
 			MacOSFormChromeHelper.ClearWindowEffects(this);
 		}
 	}
+
+	/// <summary>
+	/// Gets a value indicating whether this form currently owns a Windows 11 system backdrop.
+	/// </summary>
+	internal bool Windows11BackdropApplied => _windows11BackdropApplied;
+
+	/// <summary>
+	/// Records the backdrop state and, when <paramref name="punchClient"/> is true, paints the internal client with <see cref="Form.TransparencyKey"/>.
+	/// </summary>
+	/// <param name="applied">True when DWM attributes were changed for a Windows 11 backdrop palette.</param>
+	/// <param name="punchClient">True when the client should show the desktop material.</param>
+	internal void NotifyWindows11Backdrop(bool applied, bool punchClient)
+	{
+		_windows11BackdropApplied = applied;
+		Color key = TransparencyKey.IsEmpty ? SharedStaticVariables.TRANSPARENCY_KEY_COLOR : TransparencyKey;
+		_internalKryptonPanel.SetTransparencyKeyPaint(punchClient, key);
+	}
+
+	private void ApplyWindows11FormBackdropIfNeeded()
+	{
+		if ((GetResolvedPalette() ?? KryptonManager.CurrentGlobalPalette) is IWindows11SystemBackdrop backdrop)
+		{
+			Windows11FormBackdropHelper.ApplyWindowEffects(this, backdrop);
+			return;
+		}
+
+		ClearWindows11FormBackdrop();
+	}
+
+	private void ClearWindows11FormBackdrop() => Windows11FormBackdropHelper.ClearWindowEffects(this);
 
 	/// <summary>
 	/// Rebuilds <see cref="_buttonSpecsFixed"/> in the order required by the current palette.

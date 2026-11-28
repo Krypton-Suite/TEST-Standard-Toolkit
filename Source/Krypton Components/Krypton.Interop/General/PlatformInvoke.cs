@@ -5116,7 +5116,32 @@ No 	                    No 	                    Show text only
             PlaceHolder1,
             PlaceHolder2,
             PlaceHolder3,
-            AccentPolicy = 19
+            AccentPolicy = 19,
+
+            // Explicit values so the sequential members above stay stable.
+            UseImmersiveDarkMode = 20,
+            SystemBackdropType = 38
+        }
+
+        /// <summary>
+        /// Windows 11 22H2 <c>DWMWA_SYSTEMBACKDROP_TYPE</c> values.
+        /// </summary>
+        public enum DWM_SYSTEMBACKDROP_TYPE
+        {
+            /// <summary>Let DWM choose.</summary>
+            DWMSBT_AUTO = 0,
+
+            /// <summary>No system backdrop.</summary>
+            DWMSBT_NONE = 1,
+
+            /// <summary>Mica.</summary>
+            DWMSBT_MAINWINDOW = 2,
+
+            /// <summary>Acrylic.</summary>
+            DWMSBT_TRANSIENTWINDOW = 3,
+
+            /// <summary>Mica Alt (tabbed).</summary>
+            DWMSBT_TABBEDWINDOW = 4
         }
 
         public enum DWMNCRENDERINGPOLICY : uint
@@ -5259,16 +5284,27 @@ No 	                    No 	                    Show text only
         public static void Windows10EnableBlurBehind(IntPtr hWnd, bool enabled) =>
             Windows10EnableBlurBehind(hWnd, enabled, Color.FromArgb(200, Color.White));
 
-        public static void Windows10EnableBlurBehind(IntPtr hWnd, bool enabled, Color gradientColor)
-        {
-            var accPolicy = new AccentPolicy(
+        public static void Windows10EnableBlurBehind(IntPtr hWnd, bool enabled, Color gradientColor) =>
+            ApplyAccentPolicy(hWnd,
                 enabled ? DWMACCENTSTATE.ACCENT_ENABLE_BLURBEHIND : DWMACCENTSTATE.ACCENT_DISABLED,
+                gradientColor);
+
+        /// <summary>
+        /// Windows 10 1803 acrylic blur-behind. Does not change <see cref="Windows10EnableBlurBehind(IntPtr, bool, Color)"/>.
+        /// </summary>
+        public static void Windows10EnableAcrylicBlurBehind(IntPtr hWnd, bool enabled, Color gradientColor) =>
+            ApplyAccentPolicy(hWnd,
+                enabled ? DWMACCENTSTATE.ACCENT_ENABLE_ACRYLICBLURBEHIND : DWMACCENTSTATE.ACCENT_DISABLED,
+                gradientColor);
+
+        private static void ApplyAccentPolicy(IntPtr hWnd, DWMACCENTSTATE state, Color gradientColor)
+        {
+            bool enabled = state != DWMACCENTSTATE.ACCENT_DISABLED;
+            var accPolicy = new AccentPolicy(
+                state,
                 AccentFlags.UserGradientColour,
                 enabled ? ToAbgr(gradientColor) : 0,
                 0);
-            //{
-            //    AccentState = DWMACCENTSTATE.ACCENT_ENABLE_BLURBEHIND,
-            //};
 
             IntPtr accentPtr = IntPtr.Zero;
             try

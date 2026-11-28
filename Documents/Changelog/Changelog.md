@@ -45,8 +45,13 @@
 
 ## 2026-11-30 - Build 2611 (V110 RTM) - November 2026
 
+- Implemented, Windows 11 Mica and Acrylic extra themes (Mica Light, Mica Dark, Acrylic Light, Acrylic Dark) in `Krypton.Themes`.
+  - Selecting one of these themes on a `KryptonForm` shows the desktop material through the page. Caption chrome, cards, and other controls stay opaque.
+  - On Windows 11 22H2 or later the material is Mica or Acrylic. On earlier Windows, Mica keeps a solid light or dark fill and Acrylic uses the Windows 10 acrylic blur.
+  - To use, you will need to download the [Krypton.Standard.Toolkit](https://www.nuget.org/packages/Krypton.Standard.Toolkit) NuGet package (or reference `Krypton.Themes` alongside `Krypton.Toolkit`), so the Extra themes are discovered at runtime.
 - Implemented, Windows XP visual-style Extra themes in `Krypton.Themes`: Luna Blue / Olive / Silver, Royale, Royale Noir, Zune, and Embedded, with a dedicated XP renderer in `Krypton.Toolkit` and typed bitmaps from `Krypton.Resources`.
   - To use, you will need to download the [Krypton.Standard.Toolkit](https://www.nuget.org/packages/Krypton.Standard.Toolkit) NuGet package (or reference `Krypton.Themes` alongside `Krypton.Toolkit`), so the Extra themes are discovered at runtime.
+  - Resolved, Windows XP push buttons follow the rounded sheet. A normal button is the gray face, and the default button shows the theme accent border.
   - Resolved, Windows XP sprite title bars no longer clip the icon, window text, button specs, or caption buttons. The caption paints the full title bar, including the gloss along the top.
   - Resolved, Windows XP sprite caption corners no longer bleed magenta, and Luna Blue progress uses the green chunk.
   - Resolved, Windows XP title-bar corners keep the caption curve. The side frame starts below the caption, so it no longer cuts through the corner or the close button.

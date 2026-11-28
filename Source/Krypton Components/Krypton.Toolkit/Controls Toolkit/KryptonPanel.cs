@@ -1,4 +1,4 @@
-#region BSD License
+﻿#region BSD License
 /*
  * 
  * Original BSD 3-Clause License (https://github.com/ComponentFactory/Krypton/blob/master/LICENSE)
@@ -32,6 +32,9 @@ public class KryptonPanel : VisualPanel
     private readonly PaletteDouble? _stateNormal;
     private KryptonScrollbarManager? _scrollbarManager;
     private bool? _useKryptonScrollbars;
+    private bool _paintAsTransparencyKey;
+    private Color _transparencyKeyColor;
+    private SolidBrush? _transparencyKeyBrush;
 
     #endregion
 
@@ -211,8 +214,68 @@ public class KryptonPanel : VisualPanel
         {
             _scrollbarManager?.Dispose();
             _scrollbarManager = null;
+            _transparencyKeyBrush?.Dispose();
+            _transparencyKeyBrush = null;
         }
         base.Dispose(disposing);
+    }
+
+    /// <summary>
+    /// Paints the panel with <paramref name="keyColor"/> so the owning form transparency key reveals the DWM backdrop.
+    /// </summary>
+    /// <param name="enabled">True to replace the palette fill with the colour key.</param>
+    /// <param name="keyColor">Colour that matches the owning form transparency key.</param>
+    internal void SetTransparencyKeyPaint(bool enabled, Color keyColor)
+    {
+        if (enabled && keyColor.IsEmpty)
+        {
+            keyColor = SharedStaticVariables.TRANSPARENCY_KEY_COLOR;
+        }
+
+        if (_paintAsTransparencyKey == enabled && _transparencyKeyColor == keyColor)
+        {
+            return;
+        }
+
+        _paintAsTransparencyKey = enabled;
+        _transparencyKeyColor = keyColor;
+        _transparencyKeyBrush?.Dispose();
+        _transparencyKeyBrush = enabled ? new SolidBrush(keyColor) : null;
+        Invalidate();
+    }
+
+    /// <inheritdoc />
+    protected override void OnPaintBackground(PaintEventArgs e)
+    {
+        if (TryPaintTransparencyKey(e))
+        {
+            return;
+        }
+
+        base.OnPaintBackground(e);
+    }
+
+    /// <inheritdoc />
+    protected override void OnPaint(PaintEventArgs e)
+    {
+        // Skip the palette fill so only this host panel is a hole. Child controls still paint themselves.
+        if (TryPaintTransparencyKey(e))
+        {
+            return;
+        }
+
+        base.OnPaint(e);
+    }
+
+    private bool TryPaintTransparencyKey(PaintEventArgs e)
+    {
+        if (!_paintAsTransparencyKey || IsDisposed || _transparencyKeyBrush is null)
+        {
+            return false;
+        }
+
+        e.Graphics.FillRectangle(_transparencyKeyBrush, ClientRectangle);
+        return true;
     }
 
     /// <summary>
