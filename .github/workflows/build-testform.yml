@@ -23,6 +23,7 @@ on:
       - canary
       - gold
       - V105-LTS
+      - V115
     paths-ignore: ['.git*', '.vscode']
   workflow_dispatch:
 
@@ -41,8 +42,8 @@ jobs:
         uses: actions/setup-dotnet@v6
         with:
           dotnet-version: |
-            9.0.x
             10.0.x
+            11.0.x
 
       # Stable TFMs only; rollForward latestPatch (matches Stable job intent).
       - name: Pin SDK via global.json (stable)
@@ -61,7 +62,7 @@ jobs:
             if ($fallback -match '^(\d+\.\d+\.\d+)\s') { $sdkVersion = $Matches[1] }
           }
           if (-not $sdkVersion) {
-            Write-Error 'No 10.0.x or 9.0.x SDK found after setup-dotnet.'
+            Write-Error 'No 10.0.x or 11.0.x SDK found after setup-dotnet.'
           }
           Write-Host "Using SDK $sdkVersion"
           @"
@@ -86,13 +87,13 @@ jobs:
             ${{ runner.os }}-nuget-
 
       - name: Restore TestForm
-        run: dotnet restore "Source/Krypton Components/TestForm/TestForm.csproj" -p:Configuration=Release -p:TFMs=all -p:ExcludeNet11=true
+        run: dotnet restore "Source/TestHarnesses/TestForm/TestForm.csproj" -p:Configuration=Release -p:TFMs=all -p:ExcludeNet11=true
 
       - name: Validate TestForm linked resources
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
-          $projectDir = Join-Path $env:GITHUB_WORKSPACE 'Source\Krypton Components\TestForm'
+          $projectDir = Join-Path $env:GITHUB_WORKSPACE 'Source\TestHarnesses\TestForm'
           $missing = New-Object System.Collections.Generic.List[string]
           # master/gold/V105: TestForm\KryptonTaskDialogDemo
           # alpha/canary (V110): TestForm\KryptonToolkit\Feature\KryptonTaskDialogDemo
@@ -149,7 +150,7 @@ jobs:
           }
 
       - name: Build TestForm
-        run: dotnet build "Source/Krypton Components/TestForm/TestForm.csproj" -p:Configuration=Release --no-restore -p:TFMs=all -p:ExcludeNet11=true -m:1 -p:BuildInParallel=false
+        run: dotnet build "Source/TestHarnesses/TestForm/TestForm.csproj" -p:Configuration=Release --no-restore -p:TFMs=all -p:ExcludeNet11=true -m:1 -p:BuildInParallel=false
 
       - name: Save NuGet cache
         if: success() && github.event_name != 'pull_request'
@@ -172,8 +173,8 @@ jobs:
         uses: actions/setup-dotnet@v6
         with:
           dotnet-version: |
-            9.0.x
             10.0.x
+            11.0.x
 
       - name: Setup .NET Preview
         uses: actions/setup-dotnet@v6
@@ -227,13 +228,13 @@ jobs:
             ${{ runner.os }}-nuget-
 
       - name: Restore TestForm
-        run: dotnet restore "Source/Krypton Components/TestForm/TestForm.csproj" -p:Configuration=Release -p:TFMs=all
+        run: dotnet restore "Source/TestHarnesses/TestForm/TestForm.csproj" -p:Configuration=Release -p:TFMs=all
 
       - name: Validate TestForm linked resources
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
-          $projectDir = Join-Path $env:GITHUB_WORKSPACE 'Source\Krypton Components\TestForm'
+          $projectDir = Join-Path $env:GITHUB_WORKSPACE 'Source\TestHarnesses\TestForm'
           $missing = New-Object System.Collections.Generic.List[string]
           # master/gold/V105: TestForm\KryptonTaskDialogDemo
           # alpha/canary (V110): TestForm\KryptonToolkit\Feature\KryptonTaskDialogDemo
@@ -290,7 +291,7 @@ jobs:
           }
 
       - name: Build TestForm
-        run: dotnet build "Source/Krypton Components/TestForm/TestForm.csproj" -p:Configuration=Release --no-restore -p:TFMs=all -m:1 -p:BuildInParallel=false
+        run: dotnet build "Source/TestHarnesses/TestForm/TestForm.csproj" -p:Configuration=Release --no-restore -p:TFMs=all -m:1 -p:BuildInParallel=false
 
       - name: Save NuGet cache
         if: success() && github.event_name != 'pull_request'
