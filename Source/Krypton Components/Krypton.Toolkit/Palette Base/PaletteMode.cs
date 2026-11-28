@@ -785,6 +785,62 @@ public enum PaletteMode
     Office2024BlackDarkModeAlternate,
 
     /// <summary>
+    /// Windows XP Luna Blue (NormalColor) palette.
+    /// </summary>
+    WindowsXPLunaBlue,
+
+    /// <summary>
+    /// Windows XP Luna Olive Green (HomeStead) palette.
+    /// </summary>
+    WindowsXPLunaOlive,
+
+    /// <summary>
+    /// Windows XP Luna Silver (Metallic) palette.
+    /// </summary>
+    WindowsXPLunaSilver,
+
+    /// <summary>
+    /// Windows XP Royale (Energy Blue) palette.
+    /// </summary>
+    WindowsXPRoyale,
+
+    /// <summary>
+    /// Windows XP Royale Noir palette.
+    /// </summary>
+    WindowsXPRoyaleNoir,
+
+    /// <summary>
+    /// Windows XP Zune palette.
+    /// </summary>
+    WindowsXPZune,
+
+    /// <summary>
+    /// Windows XP Embedded palette.
+    /// </summary>
+    WindowsXPEmbedded,
+
+    /// <summary>
+    /// Windows 11 Mica on the shared light surfaces.
+    /// Appended before <see cref="Custom"/> so existing <see cref="PaletteMode"/> integer values stay stable.
+    /// </summary>
+    MicaLight,
+
+    /// <summary>
+    /// Windows 11 Mica on the shared dark surfaces.
+    /// </summary>
+    MicaDark,
+
+    /// <summary>
+    /// Windows 11 Acrylic on the shared light surfaces.
+    /// </summary>
+    AcrylicLight,
+
+    /// <summary>
+    /// Windows 11 Acrylic on the shared dark surfaces.
+    /// </summary>
+    AcrylicDark,
+
+    /// <summary>
     /// Specifies a custom palette be used.
     /// </summary>
     Custom

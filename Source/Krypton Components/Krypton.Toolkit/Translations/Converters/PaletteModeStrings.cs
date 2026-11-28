@@ -174,6 +174,17 @@ public class PaletteModeStrings : GlobalId
     internal const string DEFAULT_PALETTE_MATERIAL_MATERIALIZE_LIGHT_BLUE_DARK_RIPPLE = @"Material - Materialize Light Blue - Dark Mode (Ripple)";
     internal const string DEFAULT_PALETTE_MATERIAL_SILVER_DARK_MODE_ALTERNATE = @"Material - Silver (Dark Mode - Alternate)";
     internal const string DEFAULT_PALETTE_MATERIAL_SILVER_DARK_MODE_ALTERNATE_RIPPLE = @"Material - Silver (Dark Mode - Alternate) (Ripple)";
+    internal const string DEFAULT_PALETTE_WINDOWS_XP_LUNA_BLUE = @"Windows XP - Luna Blue";
+    internal const string DEFAULT_PALETTE_WINDOWS_XP_LUNA_OLIVE = @"Windows XP - Luna Olive";
+    internal const string DEFAULT_PALETTE_WINDOWS_XP_LUNA_SILVER = @"Windows XP - Luna Silver";
+    internal const string DEFAULT_PALETTE_WINDOWS_XP_ROYALE = @"Windows XP - Royale";
+    internal const string DEFAULT_PALETTE_WINDOWS_XP_ROYALE_NOIR = @"Windows XP - Royale Noir";
+    internal const string DEFAULT_PALETTE_WINDOWS_XP_ZUNE = @"Windows XP - Zune";
+    internal const string DEFAULT_PALETTE_WINDOWS_XP_EMBEDDED = @"Windows XP - Embedded";
+    internal const string DEFAULT_PALETTE_MICA_LIGHT = @"Mica - Light";
+    internal const string DEFAULT_PALETTE_MICA_DARK = @"Mica - Dark";
+    internal const string DEFAULT_PALETTE_ACRYLIC_LIGHT = @"Acrylic - Light";
+    internal const string DEFAULT_PALETTE_ACRYLIC_DARK = @"Acrylic - Dark";
     internal const string DEFAULT_PALETTE_CUSTOM = @"Custom";
 
     #endregion
@@ -350,6 +361,17 @@ public class PaletteModeStrings : GlobalId
             { DEFAULT_PALETTE_HIGH_CONTRAST, PaletteMode.HighContrast },
             { DEFAULT_PALETTE_DEUTERANOPIA, PaletteMode.Deuteranopia },
             { DEFAULT_PALETTE_PROTANOPIA, PaletteMode.Protanopia },
+            { DEFAULT_PALETTE_WINDOWS_XP_LUNA_BLUE, PaletteMode.WindowsXPLunaBlue },
+            { DEFAULT_PALETTE_WINDOWS_XP_LUNA_OLIVE, PaletteMode.WindowsXPLunaOlive },
+            { DEFAULT_PALETTE_WINDOWS_XP_LUNA_SILVER, PaletteMode.WindowsXPLunaSilver },
+            { DEFAULT_PALETTE_WINDOWS_XP_ROYALE, PaletteMode.WindowsXPRoyale },
+            { DEFAULT_PALETTE_WINDOWS_XP_ROYALE_NOIR, PaletteMode.WindowsXPRoyaleNoir },
+            { DEFAULT_PALETTE_WINDOWS_XP_ZUNE, PaletteMode.WindowsXPZune },
+            { DEFAULT_PALETTE_WINDOWS_XP_EMBEDDED, PaletteMode.WindowsXPEmbedded },
+            { DEFAULT_PALETTE_MICA_LIGHT, PaletteMode.MicaLight },
+            { DEFAULT_PALETTE_MICA_DARK, PaletteMode.MicaDark },
+            { DEFAULT_PALETTE_ACRYLIC_LIGHT, PaletteMode.AcrylicLight },
+            { DEFAULT_PALETTE_ACRYLIC_DARK, PaletteMode.AcrylicDark },
             { DEFAULT_PALETTE_CUSTOM, PaletteMode.Custom }
         });
 
@@ -440,7 +462,11 @@ public class PaletteModeStrings : GlobalId
         VisualStudio2010With2007Renderer.Equals(DEFAULT_PALETTE_VISUAL_STUDIO_2010_RENDER_2007) &&
         VisualStudio2010With2010Renderer.Equals(DEFAULT_PALETTE_VISUAL_STUDIO_2010_RENDER_2010) &&
         VisualStudio2010With2013Renderer.Equals(DEFAULT_PALETTE_VISUAL_STUDIO_2010_RENDER_2013) &&
-        VisualStudio2010With365Renderer.Equals(DEFAULT_PALETTE_VISUAL_STUDIO_2010_RENDER_365);
+        VisualStudio2010With365Renderer.Equals(DEFAULT_PALETTE_VISUAL_STUDIO_2010_RENDER_365) &&
+        MicaLight.Equals(DEFAULT_PALETTE_MICA_LIGHT) &&
+        MicaDark.Equals(DEFAULT_PALETTE_MICA_DARK) &&
+        AcrylicLight.Equals(DEFAULT_PALETTE_ACRYLIC_LIGHT) &&
+        AcrylicDark.Equals(DEFAULT_PALETTE_ACRYLIC_DARK);
 
     public void Reset()
     {
@@ -573,6 +599,14 @@ public class PaletteModeStrings : GlobalId
         VisualStudio2010With2013Renderer = DEFAULT_PALETTE_VISUAL_STUDIO_2010_RENDER_2013;
 
         VisualStudio2010With365Renderer = DEFAULT_PALETTE_VISUAL_STUDIO_2010_RENDER_365;
+
+        MicaLight = DEFAULT_PALETTE_MICA_LIGHT;
+
+        MicaDark = DEFAULT_PALETTE_MICA_DARK;
+
+        AcrylicLight = DEFAULT_PALETTE_ACRYLIC_LIGHT;
+
+        AcrylicDark = DEFAULT_PALETTE_ACRYLIC_DARK;
     }
 
     /// <summary>Gets or sets the custom palette name string.</summary>
@@ -1120,6 +1154,42 @@ public class PaletteModeStrings : GlobalId
     [DefaultValue(DEFAULT_PALETTE_VISUAL_STUDIO_2010_RENDER_365)]
     [RefreshProperties(RefreshProperties.All)]
     public string VisualStudio2010With365Renderer { get; set; }
+
+    #endregion
+
+    #region Windows 11
+
+    /// <summary>Gets or sets the Mica Light palette name string.</summary>
+    [Localizable(true)]
+    [Category(@"Visuals")]
+    [Description(@"The Mica Light palette name.")]
+    [DefaultValue(DEFAULT_PALETTE_MICA_LIGHT)]
+    [RefreshProperties(RefreshProperties.All)]
+    public string MicaLight { get; set; }
+
+    /// <summary>Gets or sets the Mica Dark palette name string.</summary>
+    [Localizable(true)]
+    [Category(@"Visuals")]
+    [Description(@"The Mica Dark palette name.")]
+    [DefaultValue(DEFAULT_PALETTE_MICA_DARK)]
+    [RefreshProperties(RefreshProperties.All)]
+    public string MicaDark { get; set; }
+
+    /// <summary>Gets or sets the Acrylic Light palette name string.</summary>
+    [Localizable(true)]
+    [Category(@"Visuals")]
+    [Description(@"The Acrylic Light palette name.")]
+    [DefaultValue(DEFAULT_PALETTE_ACRYLIC_LIGHT)]
+    [RefreshProperties(RefreshProperties.All)]
+    public string AcrylicLight { get; set; }
+
+    /// <summary>Gets or sets the Acrylic Dark palette name string.</summary>
+    [Localizable(true)]
+    [Category(@"Visuals")]
+    [Description(@"The Acrylic Dark palette name.")]
+    [DefaultValue(DEFAULT_PALETTE_ACRYLIC_DARK)]
+    [RefreshProperties(RefreshProperties.All)]
+    public string AcrylicDark { get; set; }
 
     #endregion
 
